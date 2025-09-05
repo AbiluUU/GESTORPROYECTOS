@@ -1,19 +1,20 @@
-import { createContext,useContext,useState,useEffect, Children } from "react";
+import { createContext,useContext,useState,useEffect } from "react";
 import { onAuthStateChanged,createUserWithEmailAndPassword,
     signInWithEmailAndPassword,signOut } from "firebase/auth";
 import { auth } from "../firebase";
 
-const AuthContex =createContext();
+const AuthContext =createContext();
 export const useAuth=()=>{
-    return useContext(AuthContex);
+    return useContext(AuthContext);
 }
 
-export const AuthProvider=({Children})=>{
+
+export const AuthProvider=({children})=>{
     const[currentUser,setCurrentUser]=useState(null);
     const[loading,setLoading]=useState(true);
 
-    const signup=async(email,password)=>{
-        return signInWithEmailAndPassword(auth,email,password);
+    const signup=(email,password)=>{
+        return createUserWithEmailAndPassword(auth,email,password);
     };
 
     const login =(email,password)=>{
@@ -38,9 +39,9 @@ export const AuthProvider=({Children})=>{
     };
 
     return(
-        <AuthContex.Provider value={value}>
-            {!loading && Children}
-        </AuthContex.Provider>
+        <AuthContext.Provider value={value}>
+            {!loading && children}
+        </AuthContext.Provider>
     );
  
 };
