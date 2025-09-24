@@ -1,19 +1,23 @@
-import{initializeApp} from 'firebase/app';
-import {getAuth} from 'firebase/auth';
-import {getFirestore} from 'firebase/firestore';
+import { initializeApp} from 'firebase/app';
+import { getAuth} from 'firebase/auth';
+import { getFirestore} from 'firebase/firestore';
+
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDpPUIFARE3Xb0tvek5tYkg4i8QuDfmZf8",
-  authDomain: "gestorproyectos-ea193.firebaseapp.com",
-  projectId: "gestorproyectos-ea193",
-  storageBucket: "gestorproyectos-ea193.firebasestorage.app",
-  messagingSenderId: "428709832347",
-  appId: "1:428709832347:web:aea9907e05dea2ef66c83e",
-  measurementId: "G-5S3G30EWVS"
+  apiKey: "AIzaSyAmW_53wZNZqkQbCp97VDEbbgFkCnZsXiw",
+  authDomain: "gestionproyecto-c1d97.firebaseapp.com",
+  projectId: "gestionproyecto-c1d97",
+  storageBucket: "gestionproyecto-c1d97.firebasestorage.app",
+  messagingSenderId: "1087080270640",
+  appId: "1:1087080270640:web:69c3330d064386719656f5"
 };
+
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics =getAnalytics(app)
-export const auth =getAuth(app);
+//const analytics = getAnalytics(app);
+export const auth = getAuth(app);
 export const db = getFirestore(app);
-
